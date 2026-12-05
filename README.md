@@ -16,4 +16,8 @@ To train the model on DIV2K coefficients
 python -m run.run_model_train_m2
 ```
 
+To measure the bitrate reduction for baseline and learned context model
+```powershell
+python -m run.run_m2
+```
 
