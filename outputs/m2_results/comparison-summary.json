@@ -1,0 +1,17 @@
+{
+  "jpeg_scan_bytes": 1598287,
+  "learned_payload_bytes": 1606680,
+  "jpeg_file_bytes": 1613287,
+  "learned_container_bytes": 1623888,
+  "images": 24,
+  "pixels": 9437184,
+  "shared_model_bytes": 24767,
+  "scan_reduction_percent": -0.5251247116444091,
+  "file_reduction_percent": -0.6571056482820525,
+  "model_inclusive_reduction_percent": -2.1922943654786753,
+  "jpeg_bpp": 1.367600335015191,
+  "learned_bpp": 1.3765869140625,
+  "encode_seconds": 6.868516800226644,
+  "decode_seconds": 6.470518200134393,
+  "jpeg_scan_bpp": 1.3548846774631076
+}
