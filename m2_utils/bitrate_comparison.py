@@ -26,7 +26,9 @@ def psnr(reference, reconstructed):
     return float("inf") if mse == 0 else 10 * math.log10(255 ** 2 / mse)
 
 # Measure each image, write CSV rows, and return them for aggregation.
-def evaluate(input, model, quality, output):
+def evaluate(input, model, quality, output, *, coder=None):
+    """Measure the shared pipeline, optionally using a different entropy coder."""
+    codec_options = {} if coder is None else {"coder": coder}
     rows = []
     paths = images_in(input)
     # Temporary JPEG and LEC files are removed after the measurements finish.
@@ -39,20 +41,18 @@ def evaluate(input, model, quality, output):
             # Timings exclude creation of the reference JPEG but include model loading and file I/O.
             start = time.perf_counter()
             
-            # M2 encode returns the range-coded payload length, not the full LEC file size.
-            payload_bytes = encode(jpeg, model, archive)
+            # encode returns the coded payload length, not the full LEC file size.
+            payload_bytes = encode(jpeg, model, archive, **codec_options)
             encode_seconds = time.perf_counter() - start
             start = time.perf_counter()
             
             # Decode checks the model and recovered coefficient hashes.
-            decode(archive, model, decoded)
+            decode(archive, model, decoded, **codec_options)
             decode_seconds = time.perf_counter() - start
             
-            # Compare original-to-baseline for PSNR, and baseline-to-decoded for equality.
             with Image.open(image) as original, Image.open(jpeg) as baseline, Image.open(decoded) as reconstructed:
                 original_pixels = np.asarray(original.convert("RGB"))
                 baseline_pixels = np.asarray(baseline.convert("RGB"))
-                reconstructed_pixels = np.asarray(reconstructed.convert("RGB"))
             
             height, width = original_pixels.shape[:2]  # Image height and width in spatial pixels.
             pixels = height * width                    # Count positions, not the three RGB samples per position.
@@ -74,7 +74,7 @@ def evaluate(input, model, quality, output):
                 "psnr_db": psnr(original_pixels, baseline_pixels),                 # Original-versus-JPEG quality.
                 "jpeg_file_bytes": jpeg_bytes,                                     # Full JPEG size, in bytes.
                 "jpeg_scan_bytes": scan_bytes,                                     # Baseline entropy-stage size, in bytes.
-                "learned_payload_bytes": payload_bytes,                            # Range stream including coder padding.
+                "learned_payload_bytes": payload_bytes,                            # Entropy stream including coder padding.
                 "learned_container_bytes": lec_bytes,                              # LEC header plus payload, without model.
                 "shared_model_bytes": Path(model).stat().st_size,                  # Same checkpoint for every row.
                 "jpeg_bpp": 8 * jpeg_bytes / pixels,                               # Full JPEG bits per spatial pixel.
