@@ -11,7 +11,7 @@
   "model_inclusive_reduction_percent": -2.1922943654786753,
   "jpeg_bpp": 1.367600335015191,
   "learned_bpp": 1.3765869140625,
-  "encode_seconds": 6.868516800226644,
-  "decode_seconds": 6.470518200134393,
+  "encode_seconds": 8.053708899533376,
+  "decode_seconds": 7.283508300082758,
   "jpeg_scan_bpp": 1.3548846774631076
 }

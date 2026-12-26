@@ -1,0 +1,26 @@
+{
+  "coder": "arithmetic-32b-cdf15",
+  "model": "C:\\Users\\IENOVO\\Desktop\\Learned_Entropy_Coding-main_final\\gitt\\Learned_Entropy_Coding\\outputs\\m2_results\\model.npz",
+  "model_sha256": "54add141728c2fd614359fcffeeb66d7fa1df6fa6c6ed36dcaa9fd40871c5c16",
+  "evaluation_directory": "C:\\Users\\IENOVO\\Desktop\\Learned_Entropy_Coding-main_final\\gitt\\Learned_Entropy_Coding\\data\\kodak",
+  "qualities": [
+    {
+      "quality": 75,
+      "jpeg_scan_bytes": 1598287,
+      "learned_payload_bytes": 1623857,
+      "jpeg_file_bytes": 1613287,
+      "learned_container_bytes": 1644354,
+      "images": 24,
+      "pixels": 9437184,
+      "shared_model_bytes": 24767,
+      "scan_reduction_percent": -1.5998378263728519,
+      "file_reduction_percent": -1.9256957999413515,
+      "model_inclusive_reduction_percent": -3.4608845171379965,
+      "jpeg_bpp": 1.367600335015191,
+      "learned_bpp": 1.3939361572265625,
+      "encode_seconds": 51.236347400117666,
+      "decode_seconds": 49.27722280006856,
+      "jpeg_scan_bpp": 1.3548846774631076
+    }
+  ]
+}

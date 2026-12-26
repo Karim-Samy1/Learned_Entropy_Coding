@@ -1,0 +1,38 @@
+{
+  "coder": "arithmetic-32b-cdf15",
+  "context": {
+    "jpeg_scan_bytes": 1598287,
+    "learned_payload_bytes": 1623857,
+    "jpeg_file_bytes": 1613287,
+    "learned_container_bytes": 1644354,
+    "images": 24,
+    "pixels": 9437184,
+    "shared_model_bytes": 24767,
+    "scan_reduction_percent": -1.5998378263728519,
+    "file_reduction_percent": -1.9256957999413515,
+    "model_inclusive_reduction_percent": -3.4608845171379965,
+    "jpeg_bpp": 1.367600335015191,
+    "learned_bpp": 1.3939361572265625,
+    "encode_seconds": 49.00683270022273,
+    "decode_seconds": 47.01146540045738,
+    "jpeg_scan_bpp": 1.3548846774631076
+  },
+  "no-context": {
+    "jpeg_scan_bytes": 1598287,
+    "learned_payload_bytes": 1701222,
+    "jpeg_file_bytes": 1613287,
+    "learned_container_bytes": 1721720,
+    "images": 24,
+    "pixels": 9437184,
+    "shared_model_bytes": 13649,
+    "scan_reduction_percent": -6.440332681176786,
+    "file_reduction_percent": -6.7212467465491255,
+    "model_inclusive_reduction_percent": -7.567283440578154,
+    "jpeg_bpp": 1.367600335015191,
+    "learned_bpp": 1.4595201280381944,
+    "encode_seconds": 47.623270999407396,
+    "decode_seconds": 46.266600399743766,
+    "jpeg_scan_bpp": 1.3548846774631076
+  },
+  "m2_checkpoint_probabilities_match_retrained": true
+}
